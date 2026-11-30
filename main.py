@@ -3,7 +3,6 @@ from datetime import datetime, timezone
 
 import psycopg
 from fastapi import FastAPI, Query
-from fastapi.staticfiles import StaticFiles
 from psycopg.rows import dict_row
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "dbname=er")
@@ -89,4 +88,3 @@ def nearby(
     return query_hospitals(lat, lng, None)
 
 
-app.mount("/app", StaticFiles(directory="frontend", html=True), name="frontend")
