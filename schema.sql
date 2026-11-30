@@ -20,3 +20,11 @@ CREATE TABLE readings (
     inform_full  boolean,
     UNIQUE (hosp_id, batch_at)
 );
+
+-- W4：醫院的正式名稱、地址、經緯度
+ALTER TABLE hospitals
+    ADD COLUMN full_name  text,
+    ADD COLUMN address    text,
+    ADD COLUMN lat        double precision,
+    ADD COLUMN lng        double precision,
+    ADD COLUMN geo_source text;
