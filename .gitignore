@@ -5,3 +5,4 @@ __pycache__/
 raw/
 fetch.log
 ref/
+uvicorn.log

@@ -15,7 +15,7 @@ def to_int(value):
 
 
 def main():
-    files = sorted(RAW_DIR.glob("*.json"))
+    files = [Path(p) for p in sys.argv[1:]] or sorted(RAW_DIR.glob("*.json"))
     ok = bad = inserted = 0
     with psycopg.connect("dbname=er") as conn:
         for path in files:
