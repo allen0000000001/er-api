@@ -1,0 +1,7 @@
+.venv
+raw
+ref
+__pycache__
+*.log
+.git
+.env

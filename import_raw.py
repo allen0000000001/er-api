@@ -1,11 +1,12 @@
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import psycopg
 
-RAW_DIR = Path.home() / "er-api" / "raw"
+RAW_DIR = Path(os.environ.get("RAW_DIR", Path.home() / "er-api" / "raw"))
 
 
 def to_int(value):
@@ -17,7 +18,7 @@ def to_int(value):
 def main():
     files = [Path(p) for p in sys.argv[1:]] or sorted(RAW_DIR.glob("*.json"))
     ok = bad = inserted = 0
-    with psycopg.connect("dbname=er") as conn:
+    with psycopg.connect(os.environ.get("DATABASE_URL", "dbname=er")) as conn:
         for path in files:
             try:
                 payload = json.loads(path.read_text(encoding="utf-8"))
